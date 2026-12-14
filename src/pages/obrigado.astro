@@ -30,8 +30,10 @@ import { SITE_INFO } from '../lib/constants';
           <div style="display: flex; gap: 14px; margin-top: 26px; flex-wrap: wrap;">
             <a
               class="btn"
-              href="#baixar-pdf"
+              href={SITE_INFO.guidePdfUrl}
               id="downloadPdfBtn"
+              target="_blank"
+              rel="noopener"
               style="background: var(--brown);"
             >
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -40,9 +42,6 @@ import { SITE_INFO } from '../lib/constants';
               Baixar o guia (PDF)
             </a>
           </div>
-          <p style="font-size: 13px; color: var(--muted); margin-top: 12px;">
-            [PREENCHER - Inserir o arquivo PDF final na pasta /public/downloads/]
-          </p>
         </div>
 
         <div class="mode online" style="border-radius: 22px; padding: 36px 32px;">
@@ -70,13 +69,15 @@ import { SITE_INFO } from '../lib/constants';
   // Conversion tracking for lead & PDF download
   const downloadBtn = document.getElementById('downloadPdfBtn');
   downloadBtn?.addEventListener('click', (e) => {
-    e.preventDefault();
     if (typeof (window as any).gtag === 'function') {
       (window as any).gtag('event', 'pdf_download', {
         event_category: 'Material',
         event_label: 'Guia Metabolismo em Equilíbrio'
       });
     }
-    alert('O download do guia começará em instantes. [Arquivo demonstrativo pronto para substituição pelo PDF final do consultório]');
+    if (!downloadBtn.getAttribute('href') || downloadBtn.getAttribute('href') === '#') {
+      e.preventDefault();
+      alert('O guia está sendo finalizado e será enviado para o seu e-mail.');
+    }
   });
 </script>

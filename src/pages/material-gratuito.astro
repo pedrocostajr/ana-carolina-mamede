@@ -47,7 +47,7 @@ import { SITE_INFO } from '../lib/constants';
         <h3>Receba o guia por e-mail</h3>
         <p class="sub">Preencha abaixo e o material chega na hora para você.</p>
 
-        <form id="leadForm">
+        <form id="leadForm" data-endpoint="/api/lead">
           <input type="hidden" name="utm_source" id="utm_source" value="" />
           <input type="hidden" name="utm_medium" id="utm_medium" value="" />
           <input type="hidden" name="utm_campaign" id="utm_campaign" value="" />
@@ -185,14 +185,22 @@ import { SITE_INFO } from '../lib/constants';
     // Save lead info locally for download verification
     sessionStorage.setItem('lead_cadastrado', JSON.stringify({ email: payload.email, nome: payload.nome }));
 
-    // Send to endpoint or webhook
+    // Envia o lead. No WordPress o endpoint é a rota REST do tema.
     try {
-      await fetch('/api/lead', {
+      const res = await fetch(form.dataset.endpoint || '/api/lead', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload)
-      }).catch(() => {});
-    } catch (_) {}
+      });
+      if (!res.ok) throw new Error(String(res.status));
+    } catch (_) {
+      alert('Não foi possível enviar seus dados agora. Tente novamente em instantes ou fale conosco pelo WhatsApp.');
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.innerText = 'Quero receber o guia';
+      }
+      return;
+    }
 
     // Dispatch GA4 conversion event
     if (typeof (window as any).gtag === 'function') {

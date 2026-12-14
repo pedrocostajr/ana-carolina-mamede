@@ -6,7 +6,8 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "wordpress": "astro build && node scripts/wordpress-pagina.mjs"
+    "wordpress": "astro build && node scripts/wordpress-pagina.mjs",
+    "tema": "astro build && node scripts/wordpress-tema.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.4",

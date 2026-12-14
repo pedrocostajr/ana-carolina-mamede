@@ -13,6 +13,8 @@ export const SITE_INFO = {
   address: '[PREENCHER - Endereço completo do novo consultório em Guarapari/ES]',
   hours: '[PREENCHER - Horário de atendimento]',
   googleMapsUrl: 'https://maps.google.com/?q=[PREENCHER_LOCALIZACAO_GUARAPARI]',
+  guidePdfUrl: '#',
+  email: '',
   gaMeasurementId: 'G-[PREENCHER_GA4_ID]',
   gtmId: 'GTM-[PREENCHER_GTM_ID]',
 };
